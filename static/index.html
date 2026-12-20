@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lexiloop — практика языков</title>
+  <link rel="stylesheet" href="/static/style.css?v=speech-feedback">
+  <link rel="stylesheet" href="/static/studio.css?v=dialog-report">
+  <script defer src="/static/i18n.js?v=refresh-speech-coaching"></script>
+  <script defer src="/static/speech-cache.js?v=locale"></script>
+  <script defer src="/static/app.js?v=refresh-speech-coaching"></script>
+  <script defer src="/static/live-tutor.js?v=dialog-report"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/">Lexiloop<span>.</span></a>
+    <nav aria-label="Разделы">
+      <button data-page="review"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#repeat-2"/></svg>Повторение</button>
+      <button data-page="library"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#layers"/></svg>Колоды</button>
+      <button data-page="tutor"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#message-circle"/></svg>Репетитор</button>
+      <button data-page="stats"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#chart-no-axes-column"/></svg>Статистика</button>
+      <button data-page="profile"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#settings-2"/></svg>Настройки</button>
+    </nav>
+  </aside>
+  <main>
+    <header class="app-bar">
+      <span class="language-status"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#languages"/></svg><span id="pair"></span></span>
+    </header>
+    <p id="status" role="status" hidden></p>
+    <section id="screen"></section>
+  </main>
+</body>
+</html>

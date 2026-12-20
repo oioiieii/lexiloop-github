@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS profile (
+ id INTEGER PRIMARY KEY CHECK(id=1), target TEXT NOT NULL, translation TEXT NOT NULL, level TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS gemini_keys (
+ id INTEGER PRIMARY KEY, label TEXT NOT NULL, secret TEXT NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS app_settings (
+ name TEXT PRIMARY KEY, value TEXT NOT NULL
+);
+INSERT OR IGNORE INTO profile VALUES(1,'en','ru','A2');
+CREATE TABLE IF NOT EXISTS language_profiles (
+ target TEXT NOT NULL, translation TEXT NOT NULL, level TEXT NOT NULL,
+ PRIMARY KEY(target,translation), CHECK(target != translation)
+);
+INSERT OR IGNORE INTO language_profiles SELECT target,translation,level FROM profile;
+CREATE TABLE IF NOT EXISTS decks (
+ id INTEGER PRIMARY KEY, name TEXT NOT NULL, target TEXT NOT NULL, translation TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cards (
+ id INTEGER PRIMARY KEY, deck_id INTEGER NOT NULL REFERENCES decks ON DELETE CASCADE,
+ term TEXT NOT NULL, term_key TEXT NOT NULL, translation TEXT NOT NULL, details TEXT NOT NULL,
+ memory TEXT NOT NULL, UNIQUE(deck_id,term_key)
+);
+CREATE TABLE IF NOT EXISTS reviews (
+ id INTEGER PRIMARY KEY, card_id INTEGER REFERENCES cards ON DELETE SET NULL,
+ term TEXT NOT NULL, rated_at TEXT NOT NULL, rating INTEGER NOT NULL, log TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS exercises (
+ id INTEGER PRIMARY KEY, kind TEXT NOT NULL, created_at TEXT NOT NULL, result TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS visits (
+ day TEXT PRIMARY KEY
+);
+CREATE TABLE IF NOT EXISTS streak_protection (
+ day TEXT PRIMARY KEY
+);
